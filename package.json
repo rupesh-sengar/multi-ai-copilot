@@ -1,0 +1,98 @@
+{
+  "name": "multi-ai-copilot",
+  "displayName": "Multi-AI Copilot",
+  "description": "AI-powered code completion with Perplexity and Claude",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "multi-ai-copilot.selectProvider",
+        "title": "Select AI Provider"
+      },
+      {
+        "command": "multi-ai-copilot.configureApiKeys",
+        "title": "Configure API Keys"
+      },
+      {
+        "command": "multi-ai-copilot.rewriteCode",
+        "title": "Rewrite Selected Code"
+      }
+    ],
+    "configuration": {
+      "title": "Multi-AI Copilot",
+      "properties": {
+        "multiAICopilot.provider": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "perplexity",
+            "claude"
+          ],
+          "default": "auto",
+          "description": "AI provider to use for completions"
+        },
+        "multiAICopilot.perplexity.model": {
+          "type": "string",
+          "enum": [
+            "sonar-small-online",
+            "sonar-medium-online",
+            "sonar-pro"
+          ],
+          "default": "sonar-pro",
+          "description": "Perplexity model to use"
+        },
+        "multiAICopilot.claude.model": {
+          "type": "string",
+          "enum": [
+            "claude-3-5-sonnet-20241022",
+            "claude-3-5-haiku-20241022",
+            "claude-3-opus-20240229"
+          ],
+          "default": "claude-3-5-sonnet-20241022",
+          "description": "Claude model to use"
+        },
+        "multiAICopilot.maxTokens": {
+          "type": "number",
+          "default": 500,
+          "description": "Maximum tokens for completions"
+        },
+        "multiAICopilot.temperature": {
+          "type": "number",
+          "default": 0.1,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Temperature for AI responses"
+        },
+        "multiAICopilot.useStreaming": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use streaming for faster responses"
+        }
+      }
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "18.x",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.0.0",
+    "vsce": "^2.15.0"
+  }
+}
